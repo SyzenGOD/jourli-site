@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendrier simple &amp; partagé — Jourli</title>
+  <link rel="icon" href="favicon.png" />
+  <style>
+    :root {
+      --paper: #faf9f5;
+      --ink: #0f2b9b;
+      --soft: #435bb4;
+      --cobalt: #0052cc;
+      --ice: #e9f0ff;
+      --butter: #fff6cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1.5px solid rgba(15, 43, 155, 0.28);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(15, 43, 155, 0.09);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1.5px solid rgba(15, 43, 155, 0.16);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--cobalt);
+      background: var(--ice);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 { margin: 0 0 12px; font-size: 26px; }
+    h2 { margin: 22px 0 8px; font-size: 18px; }
+    p, li { color: var(--soft); font-size: 15px; }
+    .card {
+      background: var(--paper);
+      border: 1.5px solid rgba(15, 43, 155, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--cobalt);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(15, 43, 155, 0.2);
+      font-size: 13px;
+      color: var(--soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Logo Jourli" />
+        <span>Jourli</span>
+      </a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="assistance.html">Assistance</a>
+      </nav>
+    </header>
+    <h1>Jourli — Le carnet simple pour toi et tes proches</h1>
+     <p>Un calendrier clair au style carnet papier bleu et blanc, avec distinction <b>Travail / Activité / Sport</b>, rappels locaux et cercles de proches par code.</p>
+     <div class="card">
+       <p><b>Partage sans prise de tête :</b> crée un groupe, envoie ton code, coche qui afficher dans ton calendrier ou consulte son planning séparément.</p>
+     </div>
+     <p><a class="btn" href="confidentialite.html">Politique de confidentialité</a></p>
+    <footer>
+      Éditeur : Morgan Jamain · Contact : jourli.app.contact@gmail.com · Hébergeur : GitHub Pages (GitHub, Inc. / Microsoft Corporation) pour le site public ; Supabase (région Union européenne, Francfort) si le partage cloud de cercles est activé ; Expo (650 Industries, États-Unis) pour l'acheminement des notifications push.
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confidentialité — Jourli</title>
+  <link rel="icon" href="favicon.png" />
+  <style>
+    :root {
+      --paper: #faf9f5;
+      --ink: #0f2b9b;
+      --soft: #435bb4;
+      --cobalt: #0052cc;
+      --ice: #e9f0ff;
+      --butter: #fff6cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1.5px solid rgba(15, 43, 155, 0.28);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(15, 43, 155, 0.09);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1.5px solid rgba(15, 43, 155, 0.16);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--cobalt);
+      background: var(--ice);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 { margin: 0 0 12px; font-size: 26px; }
+    h2 { margin: 22px 0 8px; font-size: 18px; }
+    p, li { color: var(--soft); font-size: 15px; }
+    .card {
+      background: var(--paper);
+      border: 1.5px solid rgba(15, 43, 155, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--cobalt);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(15, 43, 155, 0.2);
+      font-size: 13px;
+      color: var(--soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Logo Jourli" />
+        <span>Jourli</span>
+      </a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="assistance.html">Assistance</a>
+      </nav>
+    </header>
+    <h1>Politique de confidentialité</h1>
+     <p>Dernière mise à jour : <b>15 décembre 2026</b></p>
+     <ul>
+       <li>Jourli fonctionne d'abord localement sur ton téléphone (AsyncStorage) sans aucune publicité ni pistage publicitaire.</li>
+       <li>Données enregistrées localement : tes créneaux (Travail, Activité, Sport), tes modèles d'horaires, tes préférences de rappels et les cercles suivis.</li>
+       <li>Partage par code de cercle (optionnel) : si tu rejoins ou crées un cercle synchronisé, tes créneaux non privés sont chiffrés en transit (HTTPS) et stockés sur Supabase en Union européenne avec contrôle d'accès par ligne (RLS).</li>
+       <li>Import des agendas du téléphone (optionnel) : si tu l'autorises, Jourli lit les agendas que tu coches (agenda iPhone, Google, Outlook…) sur 7 jours passés et 60 jours à venir, à chaque ouverture. Seuls l'horaire et le titre sont lus, jamais le lieu, les notes ni les invités. Tes cercles ne voient que « Occupé » sauf si tu choisis « Détails » pour un agenda. Tu peux arrêter l'import à tout moment dans Réglages.</li>
+       <li>Confidentialité choisie : tu choisis par catégorie (Travail, Activité, Sport) ou par événement d'afficher les détails complets, seulement « Occupé », ou de masquer complètement.</li>
+       <li>Profil de cercle : ton prénom, ta photo, ta couleur d'avatar et, si tu l'ajoutes, ta date d'anniversaire (ton âge seulement si tu le choisis) sont visibles des membres de tes cercles. Aucun e-mail ni mot de passe : le partage utilise un compte anonyme.</li>
+       <li>Propositions « On se voit ? » : le titre, les créneaux proposés et les réponses oui / non sont stockés sur Supabase et visibles des seuls membres invités.</li>
+       <li>Anniversaires des contacts (optionnel) : Jourli lit seulement les prénoms et dates d'anniversaire que tu choisis d'importer, sur ton téléphone. Rien n'est envoyé.</li>
+       <li>Rappels : les rappels de tes créneaux et anniversaires sont des notifications locales, programmées sur ton téléphone.</li>
+       <li>Notifications des proches (optionnel) : si tu autorises les notifications et rejoins un cercle, un jeton de notification et la langue de l'app sont enregistrés sur Supabase. Les messages passent par Expo, Apple (APNs) ou Google (Firebase) et contiennent le prénom du proche et, selon son partage, le titre et l'heure du créneau. Tu peux les couper par cercle dans Proches.</li>
+       <li>Achats Jourli Pro : gérés exclusivement par l'App Store (Apple), Google Play et RevenueCat, sans aucune donnée bancaire stockée par Jourli.</li>
+       <li>Droits RGPD (Union européenne et CNIL) : tu peux exporter ton calendrier en .ics, modifier ton partage à tout moment ou supprimer ton compte et toutes tes données en un geste depuis Réglages ou par e-mail à jourli.app.contact@gmail.com.</li>
+     </ul>
+     <h2>Mentions légales</h2>
+     <p>Éditeur : Morgan Jamain · Contact : jourli.app.contact@gmail.com</p>
+     <p>Hébergement : GitHub Pages (GitHub, Inc. / Microsoft Corporation) pour le site public ; Supabase (région Union européenne, Francfort) si le partage cloud de cercles est activé ; Expo (650 Industries, États-Unis) pour l'acheminement des notifications push.</p>
+    <footer>
+      Éditeur : Morgan Jamain · Contact : jourli.app.contact@gmail.com · Hébergeur : GitHub Pages (GitHub, Inc. / Microsoft Corporation) pour le site public ; Supabase (région Union européenne, Francfort) si le partage cloud de cercles est activé ; Expo (650 Industries, États-Unis) pour l'acheminement des notifications push.
+    </footer>
+  </div>
+</body>
+</html>
