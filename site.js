@@ -1,6 +1,17 @@
-// Site public de Jourli : apparitions au défilement, sommaire actif, page « Rejoindre ».
+// Site public de Jourli : langue choisie, apparitions au défilement, sommaire actif, page « Rejoindre ».
 (() => {
   "use strict";
+
+  // 0. La langue choisie dans le menu est retenue pour les prochaines visites.
+  document.querySelectorAll(".langues a[data-langue]").forEach((lien) => {
+    lien.addEventListener("click", () => {
+      try {
+        localStorage.setItem("jourli.langue", lien.dataset.langue);
+      } catch {
+        // Stockage bloqué (navigation privée) : le lien suffit.
+      }
+    });
+  });
 
   // 1. Les blocs apparaissent en douceur quand ils arrivent à l'écran.
   const blocs = document.querySelectorAll(".apparait");
@@ -14,7 +25,7 @@
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     blocs.forEach((bloc) => observateur.observe(bloc));
   } else {
@@ -37,9 +48,11 @@
           if (lien) lien.classList.add("actif");
         });
       },
-      { rootMargin: "-30% 0px -60% 0px" }
+      { rootMargin: "-30% 0px -60% 0px" },
     );
-    document.querySelectorAll(".regle[id]").forEach((regle) => suivi.observe(regle));
+    document
+      .querySelectorAll(".regle[id]")
+      .forEach((regle) => suivi.observe(regle));
   }
 
   // 3. Page « Rejoindre » : le code reçu (?code=… ou ?c=…) s'affiche en grand.
@@ -47,7 +60,10 @@
   if (!zoneCode) return;
   const params = new URLSearchParams(window.location.search);
   const brut = params.get("code") || params.get("c") || "";
-  const code = brut.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16);
+  const code = brut
+    .toUpperCase()
+    .replace(/[^A-Z0-9-]/g, "")
+    .slice(0, 16);
   const boutonCopier = document.getElementById("copier-code");
   const boutonOuvrir = document.getElementById("ouvrir-app");
   const message = document.getElementById("message-copie");
@@ -58,15 +74,16 @@
     zoneCode.textContent = code;
     document.getElementById("avec-code").hidden = false;
     document.getElementById("sans-code").hidden = true;
-    if (boutonOuvrir) boutonOuvrir.href = "jourli://rejoindre/" + encodeURIComponent(code);
+    if (boutonOuvrir)
+      boutonOuvrir.href = "jourli://rejoindre/" + encodeURIComponent(code);
   }
   if (boutonCopier) {
     boutonCopier.addEventListener("click", () => {
-      const echec = () => dire("Copie impossible : recopie le code à la main.");
+      const echec = () => dire(boutonCopier.dataset.echec || "");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard
           .writeText(code)
-          .then(() => dire("Code copié. Colle-le dans Proches › Rejoindre par code."), echec);
+          .then(() => dire(boutonCopier.dataset.copie || ""), echec);
       } else {
         echec();
       }
