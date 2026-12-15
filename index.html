@@ -1,118 +1,471 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calendrier simple &amp; partagé — Jourli</title>
-  <link rel="icon" href="favicon.png" />
-  <style>
-    :root {
-      --paper: #faf9f5;
-      --ink: #0f2b9b;
-      --soft: #435bb4;
-      --cobalt: #0052cc;
-      --ice: #e9f0ff;
-      --butter: #fff6cc;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 24px 16px 48px;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-      line-height: 1.55;
-    }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1.5px solid rgba(15, 43, 155, 0.28);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 12px 32px rgba(15, 43, 155, 0.09);
-    }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1.5px solid rgba(15, 43, 155, 0.16);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 20px;
-    }
-    .brand img { width: 40px; height: 40px; border-radius: 10px; }
-    nav { display: flex; gap: 10px; flex-wrap: wrap; }
-    nav a {
-      text-decoration: none;
-      color: var(--cobalt);
-      background: var(--ice);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    h1 { margin: 0 0 12px; font-size: 26px; }
-    h2 { margin: 22px 0 8px; font-size: 18px; }
-    p, li { color: var(--soft); font-size: 15px; }
-    .card {
-      background: var(--paper);
-      border: 1.5px solid rgba(15, 43, 155, 0.2);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin: 14px 0;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--cobalt);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-    footer {
-      margin-top: 26px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(15, 43, 155, 0.2);
-      font-size: 13px;
-      color: var(--soft);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jourli · Le carnet partagé de tes journées</title>
+<meta name="description" content="Jourli, c'est ton carnet de la semaine, et d'un coup d'œil le moment où toute ta tribu est libre. Travail, activités, sport, anniversaires, cercles de proches. Sans pub, sans pistage.">
+<meta name="theme-color" content="#FAF9F5">
+<link rel="canonical" href="https://syzengod.github.io/jourli-site/">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Jourli">
+<meta property="og:title" content="Jourli · Le carnet partagé de tes journées">
+<meta property="og:description" content="Jourli, c'est ton carnet de la semaine, et d'un coup d'œil le moment où toute ta tribu est libre. Travail, activités, sport, anniversaires, cercles de proches. Sans pub, sans pistage.">
+<meta property="og:url" content="https://syzengod.github.io/jourli-site/">
+<meta property="og:image" content="https://syzengod.github.io/jourli-site/images/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="index.html">
-        <img src="logo.png" alt="Logo Jourli" />
-        <span>Jourli</span>
-      </a>
-      <nav>
-        <a href="index.html">Accueil</a>
-        <a href="confidentialite.html">Confidentialité</a>
-        <a href="assistance.html">Assistance</a>
-      </nav>
-    </header>
-    <h1>Jourli — Le carnet simple pour toi et tes proches</h1>
-     <p>Un calendrier clair au style carnet papier bleu et blanc, avec distinction <b>Travail / Activité / Sport</b>, rappels locaux et cercles de proches par code.</p>
-     <div class="card">
-       <p><b>Partage sans prise de tête :</b> crée un groupe, envoie ton code, coche qui afficher dans ton calendrier ou consulte son planning séparément.</p>
-     </div>
-     <p><a class="btn" href="confidentialite.html">Politique de confidentialité</a></p>
-    <footer>
-      Éditeur : Morgan Jamain · Contact : jourli.app.contact@gmail.com · Hébergeur : GitHub Pages (GitHub, Inc. / Microsoft Corporation) pour le site public ; Supabase (région Union européenne, Francfort) si le partage cloud de cercles est activé ; Expo (650 Industries, États-Unis) pour l'acheminement des notifications push.
-    </footer>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<div class="spirale" aria-hidden="true"></div>
+<header class="entete">
+  <div class="conteneur entete-ligne">
+    <a class="marque" href="index.html"><svg viewBox="21 23 645 226" role="img" aria-label="Jourli, accueil"><path d="M150 60 V166 A46 46 0 0 1 58 166" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><circle cx="104" cy="166" r="20" fill="#FFE45E"/><circle cx="247" cy="177" r="35" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M344 142 V177 A35 35 0 0 0 414 177 M414 142 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M476 212 V177 A35 35 0 0 1 511 142" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M567 60 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M629 142 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><circle cx="629" cy="96" r="19" fill="#0F2B9B"/></svg></a>
+    <nav class="nav" aria-label="Navigation principale"><a href="#carnet">Le carnet</a><a href="#proches">Proches</a><a href="#widgets">Widgets</a><a href="#pro">Jourli Pro</a><a href="confidentialite.html">Confidentialité</a><a href="assistance.html">Assistance</a></nav>
+    <a class="bouton bouton-plein bouton-petit" href="mailto:jourli.app.contact@gmail.com">Nous écrire</a>
   </div>
+</header>
+<main id="contenu">
+
+<section class="hero">
+  <div class="conteneur hero-grille">
+    <div class="hero-texte">
+      <p class="pastille"><span class="point-vivant"></span> Bientôt sur l'App Store et Google Play</p>
+      <h1>Ton carnet de la semaine. <span class="surligne">Et le moment où toute ta tribu est libre.</span></h1>
+      <p class="chapo">Jourli range tes journées comme un carnet papier : travail, activités, sport, anniversaires. Superpose les carnets de ta famille et de tes amis, et une bande jaune te montre quand vous êtes tous libres.</p>
+      <div class="actions">
+        <a class="bouton bouton-plein" href="#carnet">Découvrir Jourli <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></a>
+        <a class="bouton bouton-contour" href="#pro">Voir les prix</a>
+      </div>
+      <ul class="garanties">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7"/></svg> Zéro pub</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7"/></svg> Zéro pistage</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7"/></svg> Sans compte ni mot de passe</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7"/></svg> 11 langues</li>
+      </ul>
+    </div>
+    <div class="hero-visuel" aria-label="Aperçu de l'app Jourli">
+      <figure class="telephone  telephone-arriere">
+  <div class="telephone-cadre"><div class="telephone-ecran"><div class="barre-etat" aria-hidden="true"><span>17:50</span><span class="ile"></span><span class="icones-etat"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.6 7.6 0 0 1 5.4-2.1zm0 3.2c1.2 0 2.4.5 3.2 1.3l1.1-1.1a6.2 6.2 0 0 0-8.6 0l1.1 1.1c.8-.8 2-1.3 3.2-1.3zm0 3.2c.4 0 .8.2 1.1.5L7.5 10.2 6.4 9.1c.3-.3.7-.5 1.1-.5z"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg></span></div><img src="images/superposition.webp" width="390" height="844" alt="Le carnet de Morgan superposé à ceux de Maman et Théo, avec des bandes jaunes « Libres ensemble »" loading="eager" decoding="async"></div></div>
+</figure>
+      <figure class="telephone  telephone-avant">
+  <div class="telephone-cadre"><div class="telephone-ecran"><div class="barre-etat" aria-hidden="true"><span>17:50</span><span class="ile"></span><span class="icones-etat"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.6 7.6 0 0 1 5.4-2.1zm0 3.2c1.2 0 2.4.5 3.2 1.3l1.1-1.1a6.2 6.2 0 0 0-8.6 0l1.1 1.1c.8-.8 2-1.3 3.2-1.3zm0 3.2c.4 0 .8.2 1.1.5L7.5 10.2 6.4 9.1c.3-.3.7-.5 1.1-.5z"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg></span></div><img src="images/agenda.webp" width="390" height="844" alt="L'agenda de Jourli : le mois de décembre et les créneaux du jour" loading="eager" decoding="async"></div></div>
+</figure>
+      <p class="note-main note-1" aria-hidden="true">la bande jaune :<br>tout le monde est libre<svg viewBox="0 0 70 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6 C 30 4, 58 18, 62 48"/><path d="M52 42 L62 50 L66 38"/></svg></p>
+      <div class="pastille-flottante pastille-anniv" aria-hidden="true"><span class="bulle-icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="12" width="15" height="8" rx="2"/><path d="M4.5 15.8c1.9 1.2 3.1 1.2 5 0s3.1-1.2 5 0 3.1 1.2 5 0"/><path d="M12 12V8.5"/><path d="M12 4.2c1 1.1 1.3 2 .7 2.8-.4.5-1 .5-1.4 0-.6-.8-.3-1.7.7-2.8z"/></svg></span>Anniversaire de Léa · demain</div>
+      <div class="post-it" aria-hidden="true"><span class="scotch"></span>Libres ensemble<b>12:30 – 15:00</b></div>
+      <div class="tampon" aria-hidden="true"><div>Zéro<span>pub</span>zéro pistage</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ruban" role="note" aria-label="Ce que fait Jourli : Travail, Activité, Sport, anniversaires en rose, Jours fériés de 23 pays, Vacances scolaires, libres ensemble, Widgets iPhone, Mode nuit, 11 langues, on se voit ?, Zéro pub, Zéro pistage">
+  <div class="ruban-piste"><div class="ruban-groupe" aria-hidden="true"><span>Travail</span><i></i><span>Activité</span><i></i><span>Sport</span><i></i><span class="main">anniversaires en rose</span><i></i><span>Jours fériés de 23 pays</span><i></i><span>Vacances scolaires</span><i></i><span class="main">libres ensemble</span><i></i><span>Widgets iPhone</span><i></i><span>Mode nuit</span><i></i><span>11 langues</span><i></i><span class="main">on se voit ?</span><i></i><span>Zéro pub</span><i></i><span>Zéro pistage</span><i></i></div><div class="ruban-groupe" aria-hidden="true"><span>Travail</span><i></i><span>Activité</span><i></i><span>Sport</span><i></i><span class="main">anniversaires en rose</span><i></i><span>Jours fériés de 23 pays</span><i></i><span>Vacances scolaires</span><i></i><span class="main">libres ensemble</span><i></i><span>Widgets iPhone</span><i></i><span>Mode nuit</span><i></i><span>11 langues</span><i></i><span class="main">on se voit ?</span><i></i><span>Zéro pub</span><i></i><span>Zéro pistage</span><i></i></div></div>
+</div>
+
+<section class="section" id="carnet">
+  <div class="conteneur duo">
+    <div class="duo-visuel apparait">
+      <figure class="telephone  ">
+  <div class="telephone-cadre"><div class="telephone-ecran"><div class="barre-etat" aria-hidden="true"><span>17:50</span><span class="ile"></span><span class="icones-etat"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.6 7.6 0 0 1 5.4-2.1zm0 3.2c1.2 0 2.4.5 3.2 1.3l1.1-1.1a6.2 6.2 0 0 0-8.6 0l1.1 1.1c.8-.8 2-1.3 3.2-1.3zm0 3.2c.4 0 .8.2 1.1.5L7.5 10.2 6.4 9.1c.3-.3.7-.5 1.1-.5z"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg></span></div><img src="images/nouveau-creneau.webp" width="390" height="844" alt="La feuille « Nouveau créneau » : titre, modèles express, catégorie, date, horaires, rappel, partage et répétition" loading="lazy" decoding="async"></div></div>
+</figure>
+      <p class="note-main" style="right:-2%;top:16%;transform:rotate(6deg)" aria-hidden="true">un créneau<br>en 3 secondes</p>
+    </div>
+    <div>
+      <header class="tete-section apparait">
+        <p class="etiquette"><span class="numero">1</span> Ton carnet</p>
+        <h2>Toute ta semaine, rangée en <span class="entoure">couleurs<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 26 C 6 10, 40 4, 66 5 C 96 6, 116 14, 113 27 C 110 41, 80 47, 52 46 C 24 45, 6 38, 10 22 C 12 15, 20 11, 30 9" fill="none" stroke="#0052CC" stroke-width="2.6" stroke-linecap="round"/></svg></span>.</h2>
+        <p class="chapo">Un vrai carnet quadrillé, clair et vivant. Chaque créneau a sa couleur, et les trous de ta journée apparaissent d'eux-mêmes : <span class="libre-pastille">+ Libre · 5 h 30</span></p>
+      </header>
+      <div class="categories">
+        <article class="creneau c-travail apparait">
+          <div class="creneau-haut"><span class="creneau-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><rect x="10" y="11.5" width="4" height="3" rx="1"/></g><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3.5 13h17"/></svg></span><div><h3>Travail</h3><span class="heure">09:00 – 12:30</span></div></div>
+          <p>Tes horaires, tes gardes, tes réunions. Tes proches peuvent n'y voir que « Occupé ».</p>
+        </article>
+        <article class="creneau c-activite apparait">
+          <div class="creneau-haut"><span class="creneau-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="9.5" cy="12" r="2.2"/></g><path d="M4 7h16v3.2a1.8 1.8 0 0 0 0 3.6V17H4v-3.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v1.5M14.5 11.25v1.5M14.5 15v1.5"/></svg></span><div><h3>Activité</h3><span class="heure">20:15 – 22:00</span></div></div>
+          <p>Dîners, ciné, courses, rendez-vous : tout ce qui remplit le reste de ta vie.</p>
+        </article>
+        <article class="creneau c-sport apparait">
+          <div class="creneau-haut"><span class="creneau-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><rect x="5.5" y="7" width="3" height="10" rx="1.3"/><rect x="15.5" y="7" width="3" height="10" rx="1.3"/></g><rect x="5.5" y="7" width="3" height="10" rx="1.3"/><rect x="15.5" y="7" width="3" height="10" rx="1.3"/><path d="M3.5 10v4M20.5 10v4M8.5 12h7"/></svg></span><div><h3>Sport</h3><span class="heure">18:00 – 19:15</span></div></div>
+          <p>Tes séances en vert, avec un rappel avant et une case à cocher quand c'est fait.</p>
+        </article>
+        <article class="creneau c-anniv apparait">
+          <div class="creneau-haut"><span class="creneau-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="12" cy="6.2" r="1.8"/></g><rect x="4.5" y="12" width="15" height="8" rx="2"/><path d="M4.5 15.8c1.9 1.2 3.1 1.2 5 0s3.1-1.2 5 0 3.1 1.2 5 0"/><path d="M12 12V8.5"/><path d="M12 4.2c1 1.1 1.3 2 .7 2.8-.4.5-1 .5-1.4 0-.6-.8-.3-1.7.7-2.8z"/></svg></span><div><h3>Anniversaires</h3><span class="heure">Toute la journée</span></div></div>
+          <p>En rose, importés de tes contacts si tu veux, avec un rappel la veille et le jour même.</p>
+        </article>
+      </div>
+      <ul class="liste-atouts apparait">
+        <li><span class="puce-icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M19 4.5v4.2h-4.2"/></svg></span><span><b>Répète un créneau</b> chaque jour, semaine, mois ou année, ou pose-le sur toute la journée.</span></li>
+        <li><span class="puce-icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="12" cy="8.5" r="3.2"/></g><circle cx="12" cy="8.5" r="5"/><path d="M12 13.5V20.5"/></svg></span><span><b>Modèles express :</b> « Poste matin 07h–15h » ou « Séance muscu 18h » se posent en un geste.</span></li>
+        <li><span class="puce-icone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="17.5" cy="6.5" r="2.5"/></g><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span><b>Des rappels</b> avant chaque créneau, réglés par catégorie : 30 min avant le travail, 1 h avant le sport…</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-serree" id="proches">
+  <div class="conteneur">
+    <div class="feuille">
+      <div class="spirale" aria-hidden="true"></div>
+      <header class="tete-section centree apparait">
+        <p class="etiquette"><span class="numero">2</span> Tes proches</p>
+        <h2>Vois en un clin d'œil quand <span class="surligne">tout le monde est libre</span>.</h2>
+        <p class="chapo">Famille, colocs, potes du sport : crée un cercle, partage son code, et superpose leurs carnets au tien. Fini les « t'es dispo quand ? » à rallonge.</p>
+      </header>
+      <div class="etapes">
+        <article class="etape apparait">
+          <span class="numero">1</span>
+          <h3>Crée un cercle</h3>
+          <p>Donne-lui un nom, c'est tout. Pas d'inscription, pas d'e-mail.</p>
+          <div class="etape-visuel"><span class="cercle-nom"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.5-3.3 2.7-5.3 5.5-5.3s5 2 5.5 5.3"/><path d="M14.3 6.2a2.8 2.8 0 1 1 1.4 5.3"/><path d="M16.5 14.4c2.2.3 3.6 2.1 4 5.1"/></svg> Famille</span><span class="cercle-nom clair">Potes</span><span class="cercle-nom clair">Colocs</span></div>
+        </article>
+        <article class="etape apparait">
+          <span class="numero">2</span>
+          <h3>Partage son code</h3>
+          <p>Envoie-le par message. Tes proches l'entrent dans Jourli, et ils sont dedans.</p>
+          <div class="etape-visuel"><span class="code-ticket">JRL-482 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg></span></div>
+        </article>
+        <article class="etape apparait">
+          <span class="numero">3</span>
+          <h3>Superpose leurs carnets</h3>
+          <p>Coche qui afficher : leurs journées se posent à côté de la tienne, en colonnes.</p>
+          <div class="etape-visuel"><span class="pile-avatars" aria-hidden="true"><span class="avatar avatar-klein">M</span><span class="avatar avatar-corail">M</span><span class="avatar avatar-corail">T</span></span><span class="case-cochee"><span class="case"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7"/></svg></span>Superposer</span></div>
+        </article>
+      </div>
+      <div class="duo duo-inverse">
+        <div class="apparait">
+          <h3 style="font-size:1.6rem;margin-bottom:12px">La bande jaune, c'est le bon moment.</h3>
+          <p class="chapo">Dès que vous êtes tous libres en même temps, Jourli trace une bande jaune sur la journée. Tu n'as plus qu'à toucher.</p>
+          <p style="margin:18px 0 8px"><span class="bande-libre"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg> Libres ensemble · 17:00 – 18:00</span></p>
+          <div class="encadre" style="margin-top:28px">
+            <h3>Tu choisis ce que tes cercles voient</h3>
+            <p class="texte-doux" style="margin-top:6px">Par catégorie (Travail, Activité, Sport), et même créneau par créneau.</p>
+            <div class="niveaux">
+              <div class="niveau"><span class="niveau-nom">Détails complets<small>le titre et l'horaire</small></span><span class="mini-creneau"><span class="heure">18:00</span> Muscu haut du corps</span></div>
+              <div class="niveau"><span class="niveau-nom">Occupé seulement<small>juste l'horaire</small></span><span class="mini-creneau occupe"><span class="heure">18:00</span> Occupé</span></div>
+              <div class="niveau"><span class="niveau-nom">Masqué<small>ce qui ne regarde que toi</small></span><span class="mini-creneau masque"><span class="heure">18:00</span> rien n'apparaît chez eux</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="duo-visuel apparait">
+          <figure class="telephone  ">
+  <div class="telephone-cadre"><div class="telephone-ecran"><div class="barre-etat" aria-hidden="true"><span>17:50</span><span class="ile"></span><span class="icones-etat"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.6 7.6 0 0 1 5.4-2.1zm0 3.2c1.2 0 2.4.5 3.2 1.3l1.1-1.1a6.2 6.2 0 0 0-8.6 0l1.1 1.1c.8-.8 2-1.3 3.2-1.3zm0 3.2c.4 0 .8.2 1.1.5L7.5 10.2 6.4 9.1c.3-.3.7-.5 1.1-.5z"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg></span></div><img src="images/superposition.webp" width="390" height="844" alt="Trois colonnes Moi, Maman et Théo, et deux bandes jaunes « Libres ensemble » de 12:30 à 15:00 et de 17:00 à 18:00" loading="lazy" decoding="async"></div></div>
+</figure>
+          <p class="note-main" style="left:-12%;top:30%;transform:rotate(-7deg)" aria-hidden="true">vous êtes<br>tous libres !</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="on-se-voit">
+  <div class="conteneur duo">
+    <div class="duo-visuel apparait">
+      <figure class="telephone  ">
+  <div class="telephone-cadre"><div class="telephone-ecran"><div class="barre-etat" aria-hidden="true"><span>17:50</span><span class="ile"></span><span class="icones-etat"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.6 7.6 0 0 1 5.4-2.1zm0 3.2c1.2 0 2.4.5 3.2 1.3l1.1-1.1a6.2 6.2 0 0 0-8.6 0l1.1 1.1c.8-.8 2-1.3 3.2-1.3zm0 3.2c.4 0 .8.2 1.1.5L7.5 10.2 6.4 9.1c.3-.3.7-.5 1.1-.5z"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg></span></div><img src="images/on-se-voit.webp" width="390" height="844" alt="La feuille « Proposer ce créneau » : titre, catégorie, horaires, cercle et proches invités" loading="lazy" decoding="async"></div></div>
+</figure>
+      <div class="notifications" aria-label="Exemples de notifications Jourli">
+        <div class="notif"><svg class="notif-icone" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><rect width="256" height="256" fill="#0F2B9B"/><g transform="translate(128 128) scale(0.86) translate(-104 -136)"><path d="M150 60 V166 A46 46 0 0 1 58 166" fill="none" stroke="#FAF9F5" stroke-width="34" stroke-linecap="round"/><circle cx="104" cy="166" r="20" fill="#FFE45E"/></g></svg><div><div class="notif-haut"><b>Jourli</b><span>maintenant</span></div>Maman propose : Dîner samedi 19:30</div></div>
+        <div class="notif"><svg class="notif-icone" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><rect width="256" height="256" fill="#0F2B9B"/><g transform="translate(128 128) scale(0.86) translate(-104 -136)"><path d="M150 60 V166 A46 46 0 0 1 58 166" fill="none" stroke="#FAF9F5" stroke-width="34" stroke-linecap="round"/><circle cx="104" cy="166" r="20" fill="#FFE45E"/></g></svg><div><div class="notif-haut"><b>Jourli</b><span>il y a 5 min</span></div>Théo a ajouté « Match foot » jeu. 15:00</div></div>
+        <div class="notif"><svg class="notif-icone" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><rect width="256" height="256" fill="#0F2B9B"/><g transform="translate(128 128) scale(0.86) translate(-104 -136)"><path d="M150 60 V166 A46 46 0 0 1 58 166" fill="none" stroke="#FAF9F5" stroke-width="34" stroke-linecap="round"/><circle cx="104" cy="166" r="20" fill="#FFE45E"/></g></svg><div><div class="notif-haut"><b>Jourli</b><span>hier</span></div>C’est confirmé : Ciné vendredi 20:45</div></div>
+      </div>
+    </div>
+    <div>
+      <header class="tete-section apparait">
+        <p class="etiquette"><span class="numero">3</span> On se voit ?</p>
+        <h2>Du créneau libre au vrai rendez-vous, en un geste.</h2>
+        <p class="chapo">Touche une bande jaune, donne un titre, et Jourli prévient tes proches. Chacun répond oui ou non, et tout le monde voit où ça en est.</p>
+      </header>
+      <ol class="etapes-texte apparait">
+        <li><span class="numero">1</span><span><b>Touche « Libres ensemble »</b>Le créneau, le cercle et les proches sont déjà remplis.</span></li>
+        <li><span class="numero">2</span><span><b>Donne un titre</b>Dîner, ciné, padel… et choisis la catégorie.</span></li>
+        <li><span class="numero">3</span><span><b>Ils répondent d'un toucher</b>Oui ou non, et une notification confirme le rendez-vous.</span></li>
+      </ol>
+      <div class="encadre encadre-jaune apparait" style="margin-top:26px">
+        <p><span class="pastille pastille-pro"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><path d="M5 17l-1.2-8.5 4.7 3.5L12 6l3.5 6 4.7-3.5L19 17z"/></g><path d="M5 17l-1.2-8.5 4.7 3.5L12 6l3.5 6 4.7-3.5L19 17z"/><path d="M5.5 20.5h13"/></svg> Pro</span></p>
+        <p style="margin-top:10px;color:var(--ink)"><b>Pas sûr du meilleur moment ?</b> Propose jusqu'à 3 créneaux et laisse tes proches voter.</p>
+      </div>
+      <p class="texte-doux apparait" style="margin-top:22px">Et quand un proche change son planning, tu reçois un petit mot. Tu peux le couper cercle par cercle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-serree" id="widgets">
+  <div class="conteneur">
+    <div class="fond-ecran apparait">
+      <div class="widgets-texte">
+        <div>
+          <p class="etiquette"><span class="numero">4</span> Widgets</p>
+          <h2>Ta journée, sans même ouvrir l'app.</h2>
+          <p class="chapo">Petit, moyen, grand, et même sur l'écran verrouillé. Ils se mettent à jour tout seuls au fil de la journée et passent en sombre avec ton iPhone.</p>
+        </div>
+        <span class="pastille pastille-sombre">Sur iPhone</span>
+      </div>
+      <div class="widgets-grille">
+        <div>
+          <div class="widget widget-petit" aria-label="Widget petit : prochain créneau">
+            <div class="widget-ligne"><span class="widget-titre">Jourli</span><span class="widget-date">Mar. 15 déc.</span></div>
+            <div style="flex:1"></div>
+            <span class="widget-heure">18:00 – 19:15</span>
+            <span class="widget-evenement">Muscu haut du corps</span>
+            <div style="margin-top:8px"><span class="widget-badge">3 créneaux</span></div>
+          </div>
+          <p class="widget-legende">Petit</p>
+        </div>
+        <div>
+          <div class="widget widget-moyen" aria-label="Widget moyen : prochain créneau et dispos en commun">
+            <div class="widget-ligne"><span class="widget-titre">Jourli · Mar. 15 déc.</span><span class="widget-badge widget-badge-bleu">2 proches</span></div>
+            <div class="widget-boites">
+              <div class="widget-boite"><small>Prochain créneau</small><strong>18:00 · Muscu haut du corps</strong></div>
+              <div class="widget-boite jaune"><small>Dispos en commun</small><strong>22:15–23:00</strong></div>
+            </div>
+          </div>
+          <p class="widget-legende">Moyen</p>
+        </div>
+        <div class="verrouillage">
+          <p class="date">mardi 15 décembre</p>
+          <p class="grande-heure">17:50</p>
+          <div class="widget-verrou" aria-label="Widget d'écran verrouillé"><b>Jourli · Mar. 15 déc.</b><span>18:00 Muscu haut du corps</span><small>2 proches · 22:15–23:00</small></div>
+          <p class="widget-legende">Écran verrouillé</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="attentions">
+  <div class="conteneur">
+    <header class="tete-section centree apparait">
+      <p class="etiquette"><span class="numero">5</span> Les petites attentions</p>
+      <h2>Tout ce qui rend un carnet agréable.</h2>
+      <p class="chapo">Des détails qu'on ne remarque pas, jusqu'au jour où ils manquent ailleurs.</p>
+    </header>
+    <div class="bento">
+      <article class="tuile tuile-nuit tuile-haute apparait">
+        <span class="tuile-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="17.5" cy="6.5" r="1.6"/></g><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></svg></span>
+        
+        <h3>Un mode nuit tout doux</h3>
+        <p>Bleu nuit, encre claire, il suit ton iPhone ou ton choix.</p>
+        <figure class="telephone telephone-nuit ">
+  <div class="telephone-cadre"><div class="telephone-ecran"><div class="barre-etat" aria-hidden="true"><span>17:50</span><span class="ile"></span><span class="icones-etat"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.6 7.6 0 0 1 5.4-2.1zm0 3.2c1.2 0 2.4.5 3.2 1.3l1.1-1.1a6.2 6.2 0 0 0-8.6 0l1.1 1.1c.8-.8 2-1.3 3.2-1.3zm0 3.2c.4 0 .8.2 1.1.5L7.5 10.2 6.4 9.1c.3-.3.7-.5 1.1-.5z"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg></span></div><img src="images/mode-nuit.webp" width="390" height="844" alt="Le carnet de Jourli en mode nuit, avec deux proches superposés" loading="lazy" decoding="async"></div></div>
+</figure>
+      </article>
+      <article class="tuile  apparait">
+        <span class="tuile-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 20V4.5"/><path d="M6 5h10.5c1.2 0 1.8 1.2 1 2.1L15.8 9l1.7 1.9c.8.9.2 2.1-1 2.1H6"/></svg></span>
+        <p class="tuile-grand-chiffre">23<small>pays</small></p>
+        <h3>Jours fériés</h3>
+        <p>Ceux de ton pays s'affichent tout seuls : Noël, le 14 juillet, le Nouvel An…</p>
+        
+      </article>
+      <article class="tuile tuile-jaune apparait">
+        <span class="tuile-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="12" cy="12" r="3.6"/></g><circle cx="12" cy="12" r="4.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></svg></span>
+        
+        <h3>Vacances scolaires</h3>
+        <p>Les vacances scolaires françaises de ta zone (A, B, C et Corse), en fond de calendrier.</p>
+        
+      </article>
+      <article class="tuile  apparait">
+        <span class="tuile-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><ellipse cx="12" cy="15.2" rx="4.2" ry="3" transform="rotate(-6 12 15.2)"/></g><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M8.5 3.5v4M15.5 3.5v4M4 10.5h16"/><path d="M10.5 15.2h3"/></svg></span>
+        
+        <h3>Tes autres agendas</h3>
+        <p>Agenda iPhone, Google, Outlook : lus sur ton téléphone, jamais modifiés.</p>
+        
+      </article>
+      <article class="tuile tuile-anniv tuile-large apparait">
+        <span class="tuile-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="12" cy="6.2" r="1.8"/></g><rect x="4.5" y="12" width="15" height="8" rx="2"/><path d="M4.5 15.8c1.9 1.2 3.1 1.2 5 0s3.1-1.2 5 0 3.1 1.2 5 0"/><path d="M12 12V8.5"/><path d="M12 4.2c1 1.1 1.3 2 .7 2.8-.4.5-1 .5-1.4 0-.6-.8-.3-1.7.7-2.8z"/></svg></span>
+        
+        <h3>Les anniversaires, enfin bien rangés</h3>
+        <p>Importe les dates depuis tes contacts, Jourli les garde en rose et te prévient la veille à 19 h et le jour même à 9 h. Ton anniversaire s'affiche aussi chez tes proches, si tu le veux.</p>
+        
+      </article>
+      <article class="tuile  apparait">
+        <span class="tuile-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="17.5" cy="6.5" r="2.5"/></g><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>
+        
+        <h3>Le résumé du matin</h3>
+        <p>Ta journée en une notification, à l'heure que tu choisis.</p>
+        
+      </article>
+      <article class="tuile tuile-large apparait">
+        <span class="tuile-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><path d="M12 3.5c.6 4.3 2.8 6.8 7 8.5-4.2 1.7-6.4 4.2-7 8.5-.6-4.3-2.8-6.8-7-8.5 4.2-1.7 6.4-4.2 7-8.5z"/></g><path d="M12 3.5c.6 4.3 2.8 6.8 7 8.5-4.2 1.7-6.4 4.2-7 8.5-.6-4.3-2.8-6.8-7-8.5 4.2-1.7 6.4-4.2 7-8.5z"/></svg></span>
+        
+        <h3>11 langues</h3>
+        <p>Jourli parle la langue de ton téléphone, dates et prix compris.</p>
+        <div class="puces-langues"><span lang="fr">Français</span><span lang="en">English</span><span lang="es">Español</span><span lang="pt">Português (Brasil)</span><span lang="de">Deutsch</span><span lang="it">Italiano</span><span lang="nl">Nederlands</span><span lang="pl">Polski</span><span lang="tr">Türkçe</span><span lang="ja">日本語</span><span lang="ko">한국어</span></div>
+      </article>
+      <article class="tuile  apparait">
+        <span class="tuile-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg></span>
+        
+        <h3>Ton calendrier à toi</h3>
+        <p>Exporte-le en .ics quand tu veux, pour le garder ou l'ouvrir ailleurs.</p>
+        
+      </article>
+      <article class="tuile  apparait">
+        <span class="tuile-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 5.5l3 3L9 18l-4 1 1-4z"/><path d="M13.5 7.5l3 3"/></svg></span>
+        
+        <h3>Ta photo, ta couleur</h3>
+        <p>Elle s'affiche sur tes créneaux, chez toi et chez tes proches.</p>
+        <div class="couleurs" aria-hidden="true"><i style="background:#0F2B9B"></i><i style="background:#0052CC"></i><i style="background:#1FA463"></i><i style="background:#FFE45E"></i><i style="background:#EF6A5B"></i><i style="background:#8B6CE8"></i></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-serree" id="confiance">
+  <div class="conteneur">
+    <div class="carte-jaune apparait">
+      <span class="scotch gauche" aria-hidden="true"></span><span class="scotch droite" aria-hidden="true"></span>
+      <div class="tampon" aria-hidden="true"><div>Sans<span>pub</span>sans pistage</div></div>
+      <p class="etiquette"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/></g><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg> Confidentialité</p>
+      <h2 style="margin-top:10px;max-width:14em">Ton carnet t'appartient. Point.</h2>
+      <div class="grille-points">
+        <div class="point"><span class="point-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/></g><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg></span><div><b>Ton carnet reste sur ton téléphone</b><p>Tes créneaux sont enregistrés sur ton appareil. Seul ce que tu partages avec tes cercles passe par un serveur en Europe.</p></div></div>
+        <div class="point"><span class="point-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="12" cy="12" r="3"/></g><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><div><b>Tu choisis ce que tes cercles voient</b><p>Les détails, « Occupé » seulement, ou rien du tout : par catégorie, et même créneau par créneau.</p></div></div>
+        <div class="point"><span class="point-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7"/></svg></span><div><b>Zéro pub, zéro pistage</b><p>Aucune publicité, aucun traceur publicitaire. Pas d'e-mail ni de mot de passe à donner.</p></div></div>
+        <div class="point"><span class="point-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 7h15M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"/><path d="M6.5 7l.9 12.1A1.5 1.5 0 0 0 8.9 20.5h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10.25 11v5.5M13.75 11v5.5"/></svg></span><div><b>Tout s'efface en un geste</b><p>Réglages › Supprimer toutes mes données : ton carnet et tes données de cercle disparaissent.</p></div></div>
+      </div>
+      <a class="bouton bouton-contour" href="confidentialite.html">Lire la politique, point par point <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pro">
+  <div class="conteneur">
+    <div class="feuille">
+      <div class="spirale" aria-hidden="true"></div>
+      <div class="pro-grille">
+        <div class="apparait">
+          <p class="etiquette"><span class="numero">6</span> Jourli Pro</p>
+          <h2 style="margin:10px 0 18px">Gratuit pour l'essentiel. <span class="surligne">Pro pour toute la tribu.</span></h2>
+          <p class="chapo">Ton carnet ne sera jamais limité. Jourli Pro sert à ceux qui jonglent avec beaucoup de monde.</p>
+          <table class="comparatif">
+            <thead><tr><th scope="col">Fonction</th><th scope="col">Gratuit</th><th scope="col" class="pro">Pro</th></tr></thead>
+            <tbody>
+              <tr><td>Ton carnet (Travail, Activité, Sport)</td><td>Illimité</td><td class="pro">Illimité</td></tr>
+              <tr><td>Cercles que tu crées</td><td>1</td><td class="pro">Illimités</td></tr>
+              <tr><td>Proches superposés à la fois</td><td>2</td><td class="pro">Illimités</td></tr>
+              <tr><td>Sondages « On se voit ? » à plusieurs créneaux</td><td>–</td><td class="pro">Oui</td></tr>
+              <tr><td>Rejoindre le cercle d'un proche</td><td>Oui</td><td class="pro">Oui</td></tr>
+              <tr><td>Zéro pub, zéro pistage</td><td>Oui</td><td class="pro">Oui</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="apparait">
+          <div class="offres">
+            <article class="offre">
+              
+              <h3>Mensuel</h3>
+              <span class="prix">2,99 €</span>
+              <span class="sous">par mois</span>
+            </article>
+            <article class="offre offre-vedette">
+              <span class="sticker" aria-label="44 % d'économie">−44 %</span>
+              <h3>Annuel</h3>
+              <span class="prix">19,99 €</span>
+              <span class="sous">soit 1,67 € / mois</span>
+            </article>
+            <article class="offre">
+              
+              <h3>À vie</h3>
+              <span class="prix">34,99 €</span>
+              <span class="sous">une seule fois</span>
+            </article>
+          </div>
+          <p class="petites-lignes">Prix de lancement en euros, toutes taxes comprises. L'achat et l'abonnement passent par l'App Store ou Google Play : l'abonnement se renouvelle tout seul et se résilie à tout moment dans les réglages de ton compte. « À vie » se paie une seule fois.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-serree" id="questions">
+  <div class="conteneur">
+    <header class="tete-section centree apparait">
+      <p class="etiquette"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><path d="M12 3.5c.6 4.3 2.8 6.8 7 8.5-4.2 1.7-6.4 4.2-7 8.5-.6-4.3-2.8-6.8-7-8.5 4.2-1.7 6.4-4.2 7-8.5z"/></g><path d="M12 3.5c.6 4.3 2.8 6.8 7 8.5-4.2 1.7-6.4 4.2-7 8.5-.6-4.3-2.8-6.8-7-8.5 4.2-1.7 6.4-4.2 7-8.5z"/></svg> Questions</p>
+      <h2>Ce qu'on nous demande souvent.</h2>
+    </header>
+    <div class="faq"><details class="apparait">
+  <summary>Jourli est-il gratuit ?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+  <div class="reponse"><p>Oui. Ton carnet est gratuit, sans limite et sans pub. Tu peux créer un cercle et superposer deux proches à la fois sans payer.</p><p>Jourli Pro débloque les cercles illimités, la superposition de tous tes proches en même temps et les sondages de créneaux.</p></div>
+</details>
+<details class="apparait">
+  <summary>Faut-il créer un compte ?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+  <div class="reponse"><p>Non. Pas d'e-mail, pas de mot de passe. Quand tu partages un cercle, Jourli utilise un compte anonyme, juste pour que tes proches te retrouvent.</p></div>
+</details>
+<details class="apparait">
+  <summary>Mes proches doivent-ils avoir Jourli ?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+  <div class="reponse"><p>Oui : ils installent l'app, puis entrent le code de ton cercle dans Proches › Rejoindre par code. Rejoindre un cercle est gratuit.</p></div>
+</details>
+<details class="apparait">
+  <summary>Qu'est-ce que mes proches voient de mon planning ?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+  <div class="reponse"><p>Seulement ce que tu choisis. Par exemple : tes activités et ton sport en détail, et ton travail en « Occupé ». Tu peux aussi masquer un créneau précis.</p></div>
+</details>
+<details class="apparait">
+  <summary>Est-ce que Jourli marche sur Android ?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+  <div class="reponse"><p>Oui, Jourli sortira sur l'App Store et sur Google Play. Les widgets d'écran d'accueil sont pour l'instant réservés à l'iPhone.</p></div>
+</details>
+<details class="apparait">
+  <summary>Comment tout supprimer ?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+  <div class="reponse"><p>Dans l'app : Réglages › Supprimer toutes mes données. Tout est expliqué sur la page <a href="assistance.html#supprimer">Assistance</a>.</p></div>
+</details></div>
+  </div>
+</section>
+
+<section class="section section-serree">
+  <div class="conteneur">
+    <div class="final apparait">
+      <div class="spirale spirale-claire" aria-hidden="true"></div>
+      <span class="doodle jour-jaune" style="left:8%;top:30%" aria-hidden="true"></span>
+      <span class="doodle jour-jaune" style="right:10%;top:22%;width:26px;height:26px" aria-hidden="true"></span>
+      <span class="doodle jour-jaune" style="right:16%;bottom:16%;width:12px;height:12px" aria-hidden="true"></span>
+      <svg class="logo-final" viewBox="21 23 166 226" aria-hidden="true" focusable="false"><path d="M150 60 V166 A46 46 0 0 1 58 166" fill="none" stroke="#FAF9F5" stroke-width="34" stroke-linecap="round"/><circle cx="104" cy="166" r="20" fill="#FFE45E"/></svg>
+      <h2>Jourli arrive bientôt sur ton téléphone.</h2>
+      <p class="chapo">Sur l'App Store et Google Play. En attendant, une question, une idée, un bug à signaler ? On lit tout.</p>
+      <div class="actions">
+        <a class="bouton bouton-jaune" href="mailto:jourli.app.contact@gmail.com">Nous écrire <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="bouton bouton-contour" href="assistance.html">Assistance</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div>
+        <a class="marque" href="index.html"><svg viewBox="21 23 645 226" role="img" aria-label="Jourli"><path d="M150 60 V166 A46 46 0 0 1 58 166" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><circle cx="104" cy="166" r="20" fill="#FFE45E"/><circle cx="247" cy="177" r="35" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M344 142 V177 A35 35 0 0 0 414 177 M414 142 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M476 212 V177 A35 35 0 0 1 511 142" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M567 60 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M629 142 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><circle cx="629" cy="96" r="19" fill="#0F2B9B"/></svg></a>
+        <p style="margin-top:14px">Le carnet de tes journées, et le moment où toute ta tribu est libre. Sans pub, sans pistage.</p>
+      </div>
+      <div>
+        <h2>Le site</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="assistance.html">Assistance et suppression des données</a></li>
+          <li><a href="rejoindre.html">Rejoindre un cercle</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Mentions</h2>
+        <ul>
+          <li><p>Éditeur : Morgan Jamain</p></li>
+          <li><p>Contact : <a href="mailto:jourli.app.contact@gmail.com">jourli.app.contact@gmail.com</a></p></li>
+          <li><p>Site hébergé par GitHub Pages. Le détail des hébergeurs est dans la <a href="confidentialite.html#hebergeurs">politique de confidentialité</a>.</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>© 2026 Jourli · Morgan Jamain</span>
+      <span class="main">fait main, en bleu Klein et jaune beurre</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

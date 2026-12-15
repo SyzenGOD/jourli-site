@@ -1,131 +1,235 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Confidentialité — Jourli</title>
-  <link rel="icon" href="favicon.png" />
-  <style>
-    :root {
-      --paper: #faf9f5;
-      --ink: #0f2b9b;
-      --soft: #435bb4;
-      --cobalt: #0052cc;
-      --ice: #e9f0ff;
-      --butter: #fff6cc;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 24px 16px 48px;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-      line-height: 1.55;
-    }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1.5px solid rgba(15, 43, 155, 0.28);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 12px 32px rgba(15, 43, 155, 0.09);
-    }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1.5px solid rgba(15, 43, 155, 0.16);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 20px;
-    }
-    .brand img { width: 40px; height: 40px; border-radius: 10px; }
-    nav { display: flex; gap: 10px; flex-wrap: wrap; }
-    nav a {
-      text-decoration: none;
-      color: var(--cobalt);
-      background: var(--ice);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    h1 { margin: 0 0 12px; font-size: 26px; }
-    h2 { margin: 22px 0 8px; font-size: 18px; }
-    p, li { color: var(--soft); font-size: 15px; }
-    .card {
-      background: var(--paper);
-      border: 1.5px solid rgba(15, 43, 155, 0.2);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin: 14px 0;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--cobalt);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-    footer {
-      margin-top: 26px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(15, 43, 155, 0.2);
-      font-size: 13px;
-      color: var(--soft);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité · Jourli</title>
+<meta name="description" content="La politique de confidentialité de Jourli, point par point : ce que l'app enregistre, où, qui le voit, et comment tout effacer.">
+<meta name="theme-color" content="#FAF9F5">
+<link rel="canonical" href="https://syzengod.github.io/jourli-site/confidentialite.html">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Jourli">
+<meta property="og:title" content="Politique de confidentialité · Jourli">
+<meta property="og:description" content="La politique de confidentialité de Jourli, point par point : ce que l'app enregistre, où, qui le voit, et comment tout effacer.">
+<meta property="og:url" content="https://syzengod.github.io/jourli-site/confidentialite.html">
+<meta property="og:image" content="https://syzengod.github.io/jourli-site/images/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="index.html">
-        <img src="logo.png" alt="Logo Jourli" />
-        <span>Jourli</span>
-      </a>
-      <nav>
-        <a href="index.html">Accueil</a>
-        <a href="confidentialite.html">Confidentialité</a>
-        <a href="assistance.html">Assistance</a>
-      </nav>
-    </header>
-    <h1>Politique de confidentialité</h1>
-     <p>Dernière mise à jour : <b>15 décembre 2026</b></p>
-     <ul>
-       <li>Jourli fonctionne d'abord localement sur ton téléphone (AsyncStorage) sans aucune publicité ni pistage publicitaire.</li>
-       <li>Données enregistrées localement : tes créneaux (Travail, Activité, Sport), tes modèles d'horaires, tes préférences de rappels et les cercles suivis.</li>
-       <li>Partage par code de cercle (optionnel) : si tu rejoins ou crées un cercle synchronisé, tes créneaux non privés sont chiffrés en transit (HTTPS) et stockés sur Supabase en Union européenne avec contrôle d'accès par ligne (RLS).</li>
-       <li>Import des agendas du téléphone (optionnel) : si tu l'autorises, Jourli lit les agendas que tu coches (agenda iPhone, Google, Outlook…) sur 7 jours passés et 60 jours à venir, à chaque ouverture. Seuls l'horaire et le titre sont lus, jamais le lieu, les notes ni les invités. Tes cercles ne voient que « Occupé » sauf si tu choisis « Détails » pour un agenda. Tu peux arrêter l'import à tout moment dans Réglages.</li>
-       <li>Confidentialité choisie : tu choisis par catégorie (Travail, Activité, Sport) ou par événement d'afficher les détails complets, seulement « Occupé », ou de masquer complètement.</li>
-       <li>Profil de cercle : ton prénom, ta photo, ta couleur d'avatar et, si tu l'ajoutes, ta date d'anniversaire (ton âge seulement si tu le choisis) sont visibles des membres de tes cercles. Aucun e-mail ni mot de passe : le partage utilise un compte anonyme.</li>
-       <li>Propositions « On se voit ? » : le titre, les créneaux proposés et les réponses oui / non sont stockés sur Supabase et visibles des seuls membres invités.</li>
-       <li>Anniversaires des contacts (optionnel) : Jourli lit seulement les prénoms et dates d'anniversaire que tu choisis d'importer, sur ton téléphone. Rien n'est envoyé.</li>
-       <li>Rappels : les rappels de tes créneaux et anniversaires sont des notifications locales, programmées sur ton téléphone.</li>
-       <li>Notifications des proches (optionnel) : si tu autorises les notifications et rejoins un cercle, un jeton de notification et la langue de l'app sont enregistrés sur Supabase. Les messages passent par Expo, Apple (APNs) ou Google (Firebase) et contiennent le prénom du proche et, selon son partage, le titre et l'heure du créneau. Tu peux les couper par cercle dans Proches.</li>
-       <li>Achats Jourli Pro : gérés exclusivement par l'App Store (Apple), Google Play et RevenueCat, sans aucune donnée bancaire stockée par Jourli.</li>
-       <li>Droits RGPD (Union européenne et CNIL) : tu peux exporter ton calendrier en .ics, modifier ton partage à tout moment ou supprimer ton compte et toutes tes données en un geste depuis Réglages ou par e-mail à jourli.app.contact@gmail.com.</li>
-     </ul>
-     <h2>Mentions légales</h2>
-     <p>Éditeur : Morgan Jamain · Contact : jourli.app.contact@gmail.com</p>
-     <p>Hébergement : GitHub Pages (GitHub, Inc. / Microsoft Corporation) pour le site public ; Supabase (région Union européenne, Francfort) si le partage cloud de cercles est activé ; Expo (650 Industries, États-Unis) pour l'acheminement des notifications push.</p>
-    <footer>
-      Éditeur : Morgan Jamain · Contact : jourli.app.contact@gmail.com · Hébergeur : GitHub Pages (GitHub, Inc. / Microsoft Corporation) pour le site public ; Supabase (région Union européenne, Francfort) si le partage cloud de cercles est activé ; Expo (650 Industries, États-Unis) pour l'acheminement des notifications push.
-    </footer>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<div class="spirale" aria-hidden="true"></div>
+<header class="entete">
+  <div class="conteneur entete-ligne">
+    <a class="marque" href="index.html"><svg viewBox="21 23 645 226" role="img" aria-label="Jourli, accueil"><path d="M150 60 V166 A46 46 0 0 1 58 166" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><circle cx="104" cy="166" r="20" fill="#FFE45E"/><circle cx="247" cy="177" r="35" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M344 142 V177 A35 35 0 0 0 414 177 M414 142 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M476 212 V177 A35 35 0 0 1 511 142" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M567 60 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M629 142 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><circle cx="629" cy="96" r="19" fill="#0F2B9B"/></svg></a>
+    <nav class="nav" aria-label="Navigation principale"><a href="index.html#carnet">Le carnet</a><a href="index.html#proches">Proches</a><a href="index.html#widgets">Widgets</a><a href="index.html#pro">Jourli Pro</a><a href="confidentialite.html" aria-current="page">Confidentialité</a><a href="assistance.html">Assistance</a></nav>
+    <a class="bouton bouton-plein bouton-petit" href="mailto:jourli.app.contact@gmail.com">Nous écrire</a>
   </div>
+</header>
+<main id="contenu">
+
+<section class="tete-page">
+  <div class="conteneur">
+    <p class="etiquette"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/></g><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg> Confidentialité</p>
+    <h1>Tes données, <span class="surligne">expliquées en clair</span>.</h1>
+    <p class="chapo">La politique de confidentialité de Jourli, point par point et sans jargon. Ce que l'app enregistre, où, qui peut le voir, et comment tout effacer.</p>
+    <div class="meta-page">
+      <span class="pastille"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Mise à jour : 15 décembre 2026</span>
+      <span class="pastille"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7"/></svg> 12 points</span>
+    </div>
+    <div class="tampon" aria-hidden="true"><div>Zéro<span>pub</span>zéro pistage</div></div>
+  </div>
+</section>
+
+<section class="section-serree" style="padding-bottom:0">
+  <div class="conteneur">
+    <div class="carte-jaune apparait">
+      <span class="scotch gauche" aria-hidden="true"></span><span class="scotch droite" aria-hidden="true"></span>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">L'essentiel en quatre phrases</h2>
+      <div class="grille-points">
+        <div class="point"><span class="point-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/></g><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg></span><div><b>Ton carnet reste sur ton téléphone</b><p>Tes créneaux sont enregistrés sur ton appareil. Seul ce que tu partages avec tes cercles passe par un serveur en Europe.</p></div></div>
+        <div class="point"><span class="point-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="12" cy="12" r="3"/></g><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><div><b>Tu choisis ce que tes cercles voient</b><p>Les détails, « Occupé » seulement, ou rien du tout : par catégorie, et même créneau par créneau.</p></div></div>
+        <div class="point"><span class="point-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7"/></svg></span><div><b>Zéro pub, zéro pistage</b><p>Aucune publicité, aucun traceur publicitaire. Pas d'e-mail ni de mot de passe à donner.</p></div></div>
+        <div class="point"><span class="point-icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 7h15M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"/><path d="M6.5 7l.9 12.1A1.5 1.5 0 0 0 8.9 20.5h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10.25 11v5.5M13.75 11v5.5"/></svg></span><div><b>Tout s'efface en un geste</b><p>Réglages › Supprimer toutes mes données : ton carnet et tes données de cercle disparaissent.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-serree">
+  <div class="conteneur mise-en-page">
+    <nav class="sommaire" aria-label="Sommaire de la politique">
+      <h2>Sommaire</h2>
+      <ol>
+        <li><a href="#point-1-le-principe">Le principe</a></li>
+        <li><a href="#point-2-donnees-enregistrees-localement">Données enregistrées localement</a></li>
+        <li><a href="#point-3-partage-par-code-de-cercle">Partage par code de cercle</a></li>
+        <li><a href="#point-4-import-des-agendas-du-telephone">Import des agendas du téléphone</a></li>
+        <li><a href="#point-5-confidentialite-choisie">Confidentialité choisie</a></li>
+        <li><a href="#point-6-profil-de-cercle">Profil de cercle</a></li>
+        <li><a href="#point-7-propositions-on-se-voit">Propositions « On se voit ? »</a></li>
+        <li><a href="#point-8-anniversaires-des-contacts">Anniversaires des contacts</a></li>
+        <li><a href="#point-9-rappels">Rappels</a></li>
+        <li><a href="#point-10-notifications-des-proches">Notifications des proches</a></li>
+        <li><a href="#point-11-achats-jourli-pro">Achats Jourli Pro</a></li>
+        <li><a href="#point-12-droits-rgpd-union-europeenne-et-cnil">Droits RGPD (Union européenne et CNIL)</a></li>
+      </ol>
+    </nav>
+    <div>
+      <div class="regles">
+        <article class="regle apparait" id="point-1-le-principe">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/></g><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg><span class="no">1</span></span>
+          <div>
+            <h2>Le principe</h2>
+            <p>Jourli fonctionne d'abord localement sur ton téléphone (AsyncStorage) sans aucune publicité ni pistage publicitaire.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-2-donnees-enregistrees-localement">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><ellipse cx="12" cy="15.2" rx="4.2" ry="3" transform="rotate(-6 12 15.2)"/></g><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M8.5 3.5v4M15.5 3.5v4M4 10.5h16"/><path d="M10.5 15.2h3"/></svg><span class="no">2</span></span>
+          <div>
+            <h2>Données enregistrées localement</h2>
+            <p>Tes créneaux (Travail, Activité, Sport), tes modèles d'horaires, tes préférences de rappels et les cercles suivis.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-3-partage-par-code-de-cercle">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="16.2" cy="9" r="3"/></g><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.5-3.3 2.7-5.3 5.5-5.3s5 2 5.5 5.3"/><path d="M14.3 6.2a2.8 2.8 0 1 1 1.4 5.3"/><path d="M16.5 14.4c2.2.3 3.6 2.1 4 5.1"/></svg><span class="no">3</span></span>
+          <div>
+            <h2>Partage par code de cercle <span class="optionnel">optionnel</span></h2>
+            <p>Si tu rejoins ou crées un cercle synchronisé, tes créneaux non privés sont chiffrés en transit (HTTPS) et stockés sur Supabase en Union européenne avec contrôle d'accès par ligne (RLS).</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-4-import-des-agendas-du-telephone">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></svg><span class="no">4</span></span>
+          <div>
+            <h2>Import des agendas du téléphone <span class="optionnel">optionnel</span></h2>
+            <p>Si tu l'autorises, Jourli lit les agendas que tu coches (agenda iPhone, Google, Outlook…) sur 7 jours passés et 60 jours à venir, à chaque ouverture. Seuls l'horaire et le titre sont lus, jamais le lieu, les notes ni les invités. Tes cercles ne voient que « Occupé » sauf si tu choisis « Détails » pour un agenda. Tu peux arrêter l'import à tout moment dans Réglages.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-5-confidentialite-choisie">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="12" cy="12" r="3"/></g><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="no">5</span></span>
+          <div>
+            <h2>Confidentialité choisie</h2>
+            <p>Tu choisis par catégorie (Travail, Activité, Sport) ou par événement d'afficher les détails complets, seulement « Occupé », ou de masquer complètement.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-6-profil-de-cercle">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 5.5l3 3L9 18l-4 1 1-4z"/><path d="M13.5 7.5l3 3"/></svg><span class="no">6</span></span>
+          <div>
+            <h2>Profil de cercle</h2>
+            <p>Ton prénom, ta photo, ta couleur d'avatar et, si tu l'ajoutes, ta date d'anniversaire (ton âge seulement si tu le choisis) sont visibles des membres de tes cercles. Aucun e-mail ni mot de passe : le partage utilise un compte anonyme.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-7-propositions-on-se-voit">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><path d="M12 3.5c.6 4.3 2.8 6.8 7 8.5-4.2 1.7-6.4 4.2-7 8.5-.6-4.3-2.8-6.8-7-8.5 4.2-1.7 6.4-4.2 7-8.5z"/></g><path d="M12 3.5c.6 4.3 2.8 6.8 7 8.5-4.2 1.7-6.4 4.2-7 8.5-.6-4.3-2.8-6.8-7-8.5 4.2-1.7 6.4-4.2 7-8.5z"/></svg><span class="no">7</span></span>
+          <div>
+            <h2>Propositions « On se voit ? »</h2>
+            <p>Le titre, les créneaux proposés et les réponses oui / non sont stockés sur Supabase et visibles des seuls membres invités.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-8-anniversaires-des-contacts">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="12" cy="6.2" r="1.8"/></g><rect x="4.5" y="12" width="15" height="8" rx="2"/><path d="M4.5 15.8c1.9 1.2 3.1 1.2 5 0s3.1-1.2 5 0 3.1 1.2 5 0"/><path d="M12 12V8.5"/><path d="M12 4.2c1 1.1 1.3 2 .7 2.8-.4.5-1 .5-1.4 0-.6-.8-.3-1.7.7-2.8z"/></svg><span class="no">8</span></span>
+          <div>
+            <h2>Anniversaires des contacts <span class="optionnel">optionnel</span></h2>
+            <p>Jourli lit seulement les prénoms et dates d'anniversaire que tu choisis d'importer, sur ton téléphone. Rien n'est envoyé.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-9-rappels">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="12" cy="12" r="3.2"/></g><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="no">9</span></span>
+          <div>
+            <h2>Rappels</h2>
+            <p>Les rappels de tes créneaux et anniversaires sont des notifications locales, programmées sur ton téléphone.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-10-notifications-des-proches">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><circle cx="17.5" cy="6.5" r="2.5"/></g><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="no">10</span></span>
+          <div>
+            <h2>Notifications des proches <span class="optionnel">optionnel</span></h2>
+            <p>Si tu autorises les notifications et rejoins un cercle, un jeton de notification et la langue de l'app sont enregistrés sur Supabase. Les messages passent par Expo, Apple (APNs) ou Google (Firebase) et contiennent le prénom du proche et, selon son partage, le titre et l'heure du créneau. Tu peux les couper par cercle dans Proches.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-11-achats-jourli-pro">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#FFE45E" stroke="none"><path d="M5 17l-1.2-8.5 4.7 3.5L12 6l3.5 6 4.7-3.5L19 17z"/></g><path d="M5 17l-1.2-8.5 4.7 3.5L12 6l3.5 6 4.7-3.5L19 17z"/><path d="M5.5 20.5h13"/></svg><span class="no">11</span></span>
+          <div>
+            <h2>Achats Jourli Pro</h2>
+            <p>Gérés exclusivement par l'App Store (Apple), Google Play et RevenueCat, sans aucune donnée bancaire stockée par Jourli.</p>
+          </div>
+        </article>
+        <article class="regle apparait" id="point-12-droits-rgpd-union-europeenne-et-cnil">
+          <span class="regle-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.3 4.3L19 7"/></svg><span class="no">12</span></span>
+          <div>
+            <h2>Droits RGPD (Union européenne et CNIL)</h2>
+            <p>Tu peux exporter ton calendrier en .ics, modifier ton partage à tout moment ou supprimer ton compte et toutes tes données en un geste depuis Réglages ou par e-mail à jourli.app.contact@gmail.com.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="bloc apparait" id="hebergeurs">
+        <h2>Qui héberge quoi</h2>
+        <div class="hebergeurs">
+          <div class="hebergeur"><b>GitHub Pages (GitHub, Inc. / Microsoft Corporation)</b><p>Pour le site public</p></div>
+          <div class="hebergeur"><b>Supabase (région Union européenne, Francfort)</b><p>Si le partage cloud de cercles est activé</p></div>
+          <div class="hebergeur"><b>Expo (650 Industries, États-Unis)</b><p>Pour l'acheminement des notifications push</p></div>
+        </div>
+      </div>
+
+      <div class="bloc apparait">
+        <h2>Mentions légales</h2>
+        <dl class="mentions">
+          <div><dt>Éditeur</dt><dd>Morgan Jamain</dd></div>
+          <div><dt>Contact</dt><dd><a href="mailto:jourli.app.contact@gmail.com">jourli.app.contact@gmail.com</a></dd></div>
+        </dl>
+      </div>
+
+      <div class="bloc carte-jaune apparait">
+        <span class="scotch gauche" aria-hidden="true"></span>
+        <div class="contact-jaune">
+          <div>
+            <h2>Une question sur tes données ?</h2>
+            <p class="chapo">Écris-nous : accès, export, correction ou effacement, on te répond.</p>
+          </div>
+          <a class="bouton bouton-plein" href="mailto:jourli.app.contact@gmail.com?subject=Mes%20donn%C3%A9es%20Jourli">Écrire <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div>
+        <a class="marque" href="index.html"><svg viewBox="21 23 645 226" role="img" aria-label="Jourli"><path d="M150 60 V166 A46 46 0 0 1 58 166" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><circle cx="104" cy="166" r="20" fill="#FFE45E"/><circle cx="247" cy="177" r="35" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M344 142 V177 A35 35 0 0 0 414 177 M414 142 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M476 212 V177 A35 35 0 0 1 511 142" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M567 60 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><path d="M629 142 V212" fill="none" stroke="#0F2B9B" stroke-width="34" stroke-linecap="round"/><circle cx="629" cy="96" r="19" fill="#0F2B9B"/></svg></a>
+        <p style="margin-top:14px">Le carnet de tes journées, et le moment où toute ta tribu est libre. Sans pub, sans pistage.</p>
+      </div>
+      <div>
+        <h2>Le site</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="assistance.html">Assistance et suppression des données</a></li>
+          <li><a href="rejoindre.html">Rejoindre un cercle</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Mentions</h2>
+        <ul>
+          <li><p>Éditeur : Morgan Jamain</p></li>
+          <li><p>Contact : <a href="mailto:jourli.app.contact@gmail.com">jourli.app.contact@gmail.com</a></p></li>
+          <li><p>Site hébergé par GitHub Pages. Le détail des hébergeurs est dans la <a href="confidentialite.html#hebergeurs">politique de confidentialité</a>.</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>© 2026 Jourli · Morgan Jamain</span>
+      <span class="main">fait main, en bleu Klein et jaune beurre</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
