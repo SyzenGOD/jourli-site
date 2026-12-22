@@ -13,6 +13,22 @@
     });
   });
 
+  // Sur un téléphone, le store du visiteur est mis en avant et « Télécharger » (en haut) y mène directement.
+  const agent = navigator.userAgent;
+  const store = /android/i.test(agent)
+    ? "android"
+    : /iphone|ipad|ipod/i.test(agent)
+      ? "ios"
+      : "";
+  if (store) {
+    document.documentElement.dataset.store = store;
+    const enTete = document.getElementById("telecharger-entete");
+    const bouton = document.querySelector(
+      `.bouton-store[data-store="${store}"]`,
+    );
+    if (enTete && bouton) enTete.href = bouton.href;
+  }
+
   // 1. Les blocs apparaissent en douceur quand ils arrivent à l'écran.
   const blocs = document.querySelectorAll(".apparait");
   if ("IntersectionObserver" in window) {
