@@ -2369,6 +2369,9 @@ p {
   gap: 12px;
   text-align: left;
 }
+.billet .stores + ol {
+  margin-top: 26px;
+}
 .billet ol li {
   display: grid;
   grid-template-columns: 34px 1fr;
